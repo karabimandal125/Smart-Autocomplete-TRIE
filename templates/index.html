@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart AutoComplete — Trie Search Engine</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🔎</span>
+      <span>Smart AutoComplete</span>
+    </div>
+    <button id="darkModeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <h1>Trie-Powered Search</h1>
+      <p class="subtitle">Start typing — suggestions are ranked by popularity in real time.</p>
+
+      <div id="triePath" class="trie-path"><span class="node">•</span></div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Try 'app', 'car', or a typo like 'aplpe'..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="micBtn" class="icon-btn" title="Voice search">🎙️</button>
+        <button id="clearBtn" class="icon-btn" title="Clear">✕</button>
+      </div>
+
+      <ul id="suggestionsList" class="suggestions hidden"></ul>
+      <p id="statusLine" class="status-line"></p>
+
+      <div class="add-word-row">
+        <input id="newWordInput" type="text" placeholder="Add a new word to the dictionary..." />
+        <button id="addWordBtn">Add Word</button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>Recent Searches</h2>
+        <ul id="recentList" class="pill-list empty-state">No recent searches yet</ul>
+        <button id="clearHistoryBtn" class="link-btn">Clear history</button>
+      </div>
+
+      <div class="panel">
+        <h2>Top Searched</h2>
+        <ul id="topList" class="ranked-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    Trie complexity — Insert: O(n) · Search: O(n) · Prefix Search: O(n)
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
